@@ -16,6 +16,16 @@
 
 - **基础 URL**: `https://news.orz.ai/api/v1/dailynews`
 
+## 内容核验前端（第一阶段）
+
+仓库内的 `web/` 是一个独立静态页面，用于展示内容核验工作台的第一阶段界面。它可分别通过 GitHub Pages 和 Cloudflare Pages 发布：
+
+- **GitHub Pages**：在仓库 `Settings → Pages` 中将 `Build and deployment → Source` 设为 `GitHub Actions`。推送 `main` 分支上的 `web/` 改动后，`.github/workflows/deploy-github-pages.yml` 会自动部署。
+- **Cloudflare Pages**：先在 Cloudflare 创建名为 `u-ml-pages` 的 Pages 项目，并在 GitHub 仓库设置 `CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID` 两个 Actions secrets。随后 `.github/workflows/deploy-cloudflare-pages.yml` 会在推送页面改动时部署；未配置 secrets 时会跳过部署。
+- 两个 Pages 都只托管静态前端，**不会运行本仓库的 Python/FastAPI 后端**。前端的“分析服务设置”仅保存 API 地址；后端内容分析接口目前尚未实现，页面会明确提示这一点，不会生成模拟核验结果。
+- 页面预留的接口约定为 `POST /api/v1/content-analysis`，请求体为 `{"url":"https://..."}`。真正接入时，后端应提供可追溯来源、时间线、官方政策/商业逐利/民生公正三种视角及单独标注的待证推断，并保护外部链接抓取免受内网访问风险。
+- 本阶段暂不支持本地视频上传或自动转写；后续需先确定可用的媒体转写与分析服务。
+
 ## MCP 服务
 
 支持通过 **Streamable HTTP** 连接热点新闻 MCP 服务：

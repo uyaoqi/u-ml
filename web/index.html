@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f3ed">
+    <meta name="description" content="以来源、时间线和多角度证据梳理网络内容，不把推断当作事实。">
+    <title>求真 · 内容核验</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="求真首页">
+        <span class="brand-mark" aria-hidden="true">求</span>
+        <span>求真<span class="brand-subtitle">内容核验工作台</span></span>
+      </a>
+      <span class="phase-badge"><span class="status-dot"></span>第一阶段 · 界面预览</span>
+    </header>
+
+    <main>
+      <section class="intro">
+        <p class="eyebrow">慢一点判断，多一点求证</p>
+        <h1>把一条内容，放回它发生的脉络里。</h1>
+        <p class="intro-copy">梳理来源、时间与不同立场。证据不足时明确标注未知，不让猜测伪装成结论。</p>
+      </section>
+
+      <section class="workspace" aria-labelledby="analysis-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">开始核验</p>
+            <h2 id="analysis-heading">提供一条公开内容链接</h2>
+          </div>
+          <span class="privacy-note">链接将由你配置的 API 服务处理</span>
+        </div>
+
+        <form id="analysis-form">
+          <label for="content-url">内容链接</label>
+          <div class="input-row">
+            <input id="content-url" name="url" type="url" placeholder="https://example.com/story" autocomplete="url" required>
+            <button id="analyze-button" type="submit">开始梳理 <span aria-hidden="true">→</span></button>
+          </div>
+          <p class="field-help">目前只接受公开网页链接。请勿提交私人内容或你无权分享的材料。</p>
+        </form>
+
+        <details class="settings">
+          <summary>分析服务设置</summary>
+          <form id="settings-form" class="settings-form">
+            <label for="api-url">后端 API 地址</label>
+            <div class="input-row">
+              <input id="api-url" name="apiUrl" type="url" placeholder="https://api.example.com" autocomplete="url">
+              <button class="button-secondary" type="submit">保存</button>
+            </div>
+            <p class="field-help">第一阶段尚未接入分析 API。配置地址不会自动启用分析；后端上线后再连接。</p>
+          </form>
+        </details>
+
+        <div id="notice" class="notice notice-info" role="status" aria-live="polite">
+          分析 API 尚未接入。当前页面不会生成或展示未经核验的结论。
+        </div>
+      </section>
+
+      <section class="framework" aria-labelledby="framework-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">核验框架</p>
+            <h2 id="framework-heading">三种观察角度，加一栏待证推断</h2>
+          </div>
+          <p class="section-aside">分析视角不是事实结论；每条判断都应对应可追溯来源。</p>
+        </div>
+
+        <div class="perspective-grid">
+          <article class="perspective-card">
+            <span class="card-index">01</span>
+            <h3>官方政策</h3>
+            <p>核对正式文件、主管部门原文及其发布日期，区分政策文本与转述。</p>
+            <span class="evidence-label">优先：原始文件</span>
+          </article>
+          <article class="perspective-card">
+            <span class="card-index">02</span>
+            <h3>商业逐利</h3>
+            <p>观察平台传播机制、商业利益与标题表达；动机分析不能替代事实证据。</p>
+            <span class="evidence-label">优先：利益披露</span>
+          </article>
+          <article class="perspective-card">
+            <span class="card-index">03</span>
+            <h3>民生公正</h3>
+            <p>关注当事人处境、受影响群体与证据缺口，避免把复杂问题简单对立化。</p>
+            <span class="evidence-label">优先：多方核实</span>
+          </article>
+          <article class="perspective-card inference-card">
+            <span class="card-index">+1</span>
+            <h3>待证推断</h3>
+            <p>单独列出未经证实的说法、推断链条与仍需回答的问题，不并入事实时间线。</p>
+            <span class="evidence-label">不等于事实</span>
+          </article>
+        </div>
+      </section>
+
+      <section class="result-section" aria-labelledby="result-heading">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">分析结果</p>
+            <h2 id="result-heading">时间线与证据</h2>
+          </div>
+          <span class="result-placeholder-label">等待 API 接入</span>
+        </div>
+        <div id="result" class="result-empty">
+          <span class="empty-mark" aria-hidden="true">···</span>
+          <p>接入分析服务后，这里将展示按来源标注的事件时间线、核验结论、更新时间与证据强弱。</p>
+        </div>
+      </section>
+
+      <section class="future-note" aria-label="后续计划">
+        <span class="future-icon" aria-hidden="true">＋</span>
+        <div>
+          <h2>本地视频分析 · 后续阶段</h2>
+          <p>视频上传与转写能力暂未启用。接入语音转写和视频内容分析前，不会声称已核验视频事实。</p>
+        </div>
+      </section>
+
+      <p class="disclaimer">核验结果应展示来源、发布时间与不确定性；无法确认时如实说明。任何分析工具都不能替代对原始证据的独立核查。</p>
+    </main>
+
+    <footer>
+      <span>求真 · 内容核验工作台</span>
+      <span>不断章取义，不制造对立</span>
+    </footer>
+  </body>
+</html>
